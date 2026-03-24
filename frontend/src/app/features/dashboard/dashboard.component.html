@@ -1,0 +1,121 @@
+<section class="dashboard">
+  <mat-card class="dashboard__hero">
+    <div class="dashboard__hero-copy">
+      <span class="dashboard__eyebrow">Terraria Data Hub</span>
+      <h1>Explora recetas, estaciones y dependencias de crafteo</h1>
+      <p>
+        Busca por nombre o por estación de fabricación y navega hasta el detalle para ver ingredientes y
+        en qué otras recetas se reutiliza cada ítem.
+      </p>
+    </div>
+
+    <div class="dashboard__chips">
+      <mat-chip-set>
+        <mat-chip>Total cargado: {{ totalElements() }}</mat-chip>
+        <mat-chip>Mostrando: {{ items().length }}</mat-chip>
+        <mat-chip>Página: {{ pageIndex() + 1 }}</mat-chip>
+        <mat-chip>Tamaño: {{ pageSize() }}</mat-chip>
+      </mat-chip-set>
+    </div>
+  </mat-card>
+
+  <mat-card class="dashboard__filters">
+    <form class="dashboard__filters-form" [formGroup]="searchForm" (ngSubmit)="onSearch()">
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre del ítem</mat-label>
+        <input matInput formControlName="name" placeholder="Ej. Iron Pickaxe" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Estación</mat-label>
+        <input matInput formControlName="station" placeholder="Ej. Work Bench" />
+      </mat-form-field>
+
+      <div class="dashboard__actions">
+        <button mat-flat-button type="submit">Buscar</button>
+        <button mat-stroked-button type="button" (click)="onClear()">Limpiar</button>
+      </div>
+    </form>
+  </mat-card>
+
+  <mat-card class="dashboard__table-card">
+    @if (isLoading()) {
+      <div class="dashboard__state">
+        <mat-spinner diameter="42"></mat-spinner>
+        <p>Cargando ítems...</p>
+      </div>
+    } @else if (error()) {
+      <div class="dashboard__state dashboard__state--error">
+        <p>{{ error() }}</p>
+      </div>
+    } @else {
+      <div class="dashboard__table-wrap">
+        <table mat-table [dataSource]="items()" class="dashboard__table">
+          <ng-container matColumnDef="itemId">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let item">{{ item.itemId }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Ítem</th>
+            <td mat-cell *matCellDef="let item">
+              <div class="dashboard__item-meta">
+                <span class="dashboard__item-name">{{ item.name }}</span>
+                @if (!item.station) {
+                  <span class="dashboard__badge">Sin receta</span>
+                }
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="station">
+            <th mat-header-cell *matHeaderCellDef>Estación</th>
+            <td mat-cell *matCellDef="let item">{{ item.station ?? 'No aplica' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Detalle</th>
+            <td mat-cell *matCellDef="let item">
+              <a mat-stroked-button [routerLink]="['/items', item.itemId]">Ver receta</a>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+
+      <div class="dashboard__mobile-list">
+        @for (item of items(); track item.itemId) {
+          <article class="dashboard__item-card">
+            <div class="dashboard__item-card-top">
+              <span class="dashboard__item-id">#{{ item.itemId }}</span>
+              @if (!item.station) {
+                <span class="dashboard__badge">Sin receta</span>
+              }
+            </div>
+
+            <h3 class="dashboard__item-card-title">{{ item.name }}</h3>
+            <p class="dashboard__item-card-station">{{ item.station ?? 'No aplica' }}</p>
+            <a mat-stroked-button [routerLink]="['/items', item.itemId]">Ver receta</a>
+          </article>
+        }
+      </div>
+
+      @if (!items().length) {
+        <div class="dashboard__state">
+          <p>No hay resultados para esos filtros.</p>
+        </div>
+      }
+
+      <mat-paginator
+        [length]="totalElements()"
+        [pageIndex]="pageIndex()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="pageSizeOptions"
+        (page)="onPageChange($event)"
+        showFirstLastButtons
+      />
+    }
+  </mat-card>
+</section>

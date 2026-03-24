@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: terraria-db
+    environment:
+      POSTGRES_DB: terraria
+      POSTGRES_USER: terraria
+      POSTGRES_PASSWORD: terraria
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U terraria -d terraria"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - terraria-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: terraria-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/terraria
+      SPRING_DATASOURCE_USERNAME: terraria
+      SPRING_DATASOURCE_PASSWORD: terraria
+      APP_CORS_ALLOWED_ORIGIN: http://localhost:4200
+      APP_DATA_ITEMS_JSON_PATH: /app/data/items.json
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    networks:
+      - terraria-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: terraria-frontend
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "4200:80"
+    networks:
+      - terraria-network
+
+volumes:
+  postgres_data:
+
+networks:
+  terraria-network:
+    driver: bridge

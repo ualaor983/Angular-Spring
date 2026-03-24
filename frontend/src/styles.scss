@@ -1,0 +1,46 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+:root {
+  --color-ink: #1d2a22;
+  --color-forest: #1d4939;
+  --color-moss: #4d7c57;
+  --color-gold: #c78d2c;
+  --color-cream: #f7f2e4;
+  --color-surface: rgba(255, 252, 245, 0.9);
+  --color-line: rgba(29, 73, 57, 0.12);
+  --font-display: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  --font-body: 'Trebuchet MS', 'Gill Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at top left, rgba(239, 205, 110, 0.24), transparent 28%),
+    radial-gradient(circle at 85% 18%, rgba(55, 127, 95, 0.2), transparent 24%),
+    linear-gradient(180deg, #f9f2de 0%, #f0f6ee 52%, #e9efe7 100%);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.mat-mdc-card {
+  border-radius: 24px !important;
+}

@@ -1,0 +1,71 @@
+@if (isLoading()) {
+  <section class="detail__state">
+    <mat-spinner diameter="46"></mat-spinner>
+    <p>Cargando detalle del ítem...</p>
+  </section>
+} @else if (error()) {
+  <section class="detail__state detail__state--error">
+    <p>{{ error() }}</p>
+    <a mat-stroked-button routerLink="/">Volver al dashboard</a>
+  </section>
+} @else if (item(); as currentItem) {
+  <section class="detail">
+    <a mat-stroked-button routerLink="/">Volver</a>
+
+    <mat-card class="detail__hero">
+      <span class="detail__eyebrow">Item #{{ currentItem.itemId }}</span>
+      <h1>{{ currentItem.name }}</h1>
+
+      <mat-chip-set class="detail__chips">
+        <mat-chip>{{ currentItem.recipe?.station ?? 'Sin receta registrada' }}</mat-chip>
+        <mat-chip>Usado en {{ currentItem.usedInRecipes.length }} receta(s)</mat-chip>
+      </mat-chip-set>
+    </mat-card>
+
+    <div class="detail__grid">
+      <mat-card class="detail__panel">
+        <h2>Receta</h2>
+
+        @if (currentItem.recipe) {
+          <p class="detail__station">
+            Estación: <strong>{{ currentItem.recipe.station ?? 'No especificada' }}</strong>
+          </p>
+
+          @if (currentItem.recipe.ingredients.length) {
+            <mat-list>
+              @for (ingredient of currentItem.recipe.ingredients; track ingredient.name + ingredient.quantity) {
+                <mat-list-item>
+                  <span matListItemTitle>{{ ingredient.name }}</span>
+                  <span matListItemLine>Cantidad: {{ ingredient.quantity }}</span>
+                </mat-list-item>
+                <mat-divider></mat-divider>
+              }
+            </mat-list>
+          } @else {
+            <p class="detail__empty">No hay ingredientes registrados para este ítem.</p>
+          }
+        } @else {
+          <p class="detail__empty">Este ítem no tiene receta de fabricación en el dataset.</p>
+        }
+      </mat-card>
+
+      <mat-card class="detail__panel">
+        <h2>Se usa en otras recetas</h2>
+
+        @if (currentItem.usedInRecipes.length) {
+          <mat-list>
+            @for (usage of currentItem.usedInRecipes; track usage.result + usage.quantity) {
+              <mat-list-item>
+                <span matListItemTitle>{{ usage.result }}</span>
+                <span matListItemLine>Cantidad requerida: {{ usage.quantity }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+            }
+          </mat-list>
+        } @else {
+          <p class="detail__empty">No aparece como ingrediente en otras recetas registradas.</p>
+        }
+      </mat-card>
+    </div>
+  </section>
+}

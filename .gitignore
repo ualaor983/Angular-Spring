@@ -1,0 +1,41 @@
+# System
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log
+
+# Backend
+backend/target/
+backend/.settings/
+backend/.classpath
+backend/.project
+backend/.apt_generated/
+backend/.factorypath
+backend/.springBeans
+backend/.sts4-cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.vscode/
+frontend/coverage/
+frontend/.sass-cache/
+frontend/.history/
+frontend/tmp/
+frontend/out-tsc/
+frontend/libpeerconnection.log
+frontend/testem.log
+
+# Local debug artifacts
+frontend-page.png
+frontend/*.png

@@ -1,0 +1,220 @@
+.dashboard {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.dashboard__hero,
+.dashboard__filters,
+.dashboard__table-card {
+  border: 1px solid var(--color-line);
+  background: linear-gradient(180deg, rgba(255, 252, 245, 0.96), rgba(250, 255, 250, 0.9));
+  box-shadow: 0 22px 36px rgba(26, 56, 44, 0.09);
+}
+
+.dashboard__hero {
+  display: grid;
+  gap: 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.dashboard__hero::after {
+  position: absolute;
+  inset: auto -10% -40% auto;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(199, 141, 44, 0.22), transparent 68%);
+  content: '';
+}
+
+.dashboard__hero-copy,
+.dashboard__chips {
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard__hero-copy h1 {
+  margin: 0.35rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.dashboard__hero-copy p {
+  max-width: 68ch;
+  margin: 0;
+  color: rgba(29, 42, 34, 0.82);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.dashboard__eyebrow {
+  color: var(--color-forest);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.dashboard__chips {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.dashboard__filters-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  gap: 1rem;
+  align-items: start;
+}
+
+.dashboard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 56px;
+}
+
+.dashboard__table-wrap {
+  overflow-x: auto;
+}
+
+.dashboard__table {
+  min-width: 840px;
+  width: 100%;
+  background: transparent;
+}
+
+.dashboard__table .mat-mdc-cell,
+.dashboard__table .mat-mdc-header-cell {
+  overflow-wrap: anywhere;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.dashboard__item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.dashboard__item-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.dashboard__badge {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(199, 141, 44, 0.12);
+  color: #8a5e16;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.dashboard__mobile-list {
+  display: none;
+  gap: 0.85rem;
+}
+
+.dashboard__item-card {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1rem;
+  border: 1px solid rgba(29, 73, 57, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 252, 245, 0.78);
+}
+
+.dashboard__item-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dashboard__item-id {
+  color: var(--color-moss);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dashboard__item-card-title,
+.dashboard__item-card-station {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard__item-card-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.dashboard__item-card-station {
+  color: rgba(29, 42, 34, 0.82);
+  line-height: 1.45;
+}
+
+.dashboard__state {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.dashboard__state p {
+  margin: 0;
+}
+
+.dashboard__state--error {
+  color: #9a2424;
+}
+
+mat-paginator {
+  background: transparent;
+}
+
+@media (max-width: 900px) {
+  .dashboard__filters-form {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard__actions {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard__table-wrap {
+    display: none;
+  }
+
+  .dashboard__mobile-list {
+    display: grid;
+  }
+
+  .dashboard__actions > * {
+    flex: 1 1 100%;
+  }
+
+  mat-paginator ::ng-deep .mat-mdc-paginator-container {
+    justify-content: center;
+    gap: 0.75rem;
+    padding-inline: 0;
+  }
+
+  mat-paginator ::ng-deep .mat-mdc-paginator-page-size,
+  mat-paginator ::ng-deep .mat-mdc-paginator-range-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
